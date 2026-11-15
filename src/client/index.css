@@ -1,0 +1,92 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+  --bg-paper: #FAF8F5;
+  --bg-surface: #F2EFE9;
+  --bg-elevated: #FFFFFF;
+  --ink-primary: #161615;
+  --ink-secondary: #4A4945;
+  --ink-muted: #6F6B63;
+  --accent-petrol: #1B4D3E;
+  --accent-petrol-hover: #143B2F;
+  --accent-burgundy: #8B2635;
+  --border-hairline: #D8D3C8;
+  --border-strong: #B6AFA0;
+  --status-pass: #1E5E3A;
+  --status-pass-bg: #EBF5EF;
+  --status-warn: #9A5B13;
+  --status-warn-bg: #FDF5E8;
+  --status-fail: #9E2A2B;
+  --status-fail-bg: #FBECEC;
+  --font-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-code {
+  font-family: var(--font-mono);
+}
+
+.academic-rule {
+  border-color: var(--border-hairline);
+}
+
+pre,
+code {
+  font-family: var(--font-mono);
+}
+
+/* Custom thin scrollbars for code panels */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+/* Focus visibility for WCAG compliance */
+:focus-visible {
+  outline: 2px solid var(--accent-petrol);
+  outline-offset: 2px;
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
